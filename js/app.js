@@ -1,73 +1,15 @@
 /**
- * ERGOS PROJECT - LÓGICA DE INTERACCIÓN Y NAVEGACIÓN
+ * ERGOS PROJECT - LÓGICA DE INTERACCIÓN Y SINCRONIZACIÓN
  */
 
-// Navegación fluida entre pestañas
-function showSection(sectionId) {
-  const viewInicio = document.getElementById('view-inicio');
-  const viewQuienes = document.getElementById('view-quienes-somos');
-  const viewServicios = document.getElementById('view-servicios');
-
-  const btnInicio = document.getElementById('btn-nav-inicio');
-  const btnQuienes = document.getElementById('btn-nav-quienes');
-  const btnServicios = document.getElementById('btn-nav-servicios');
-
-  const mBtnInicio = document.getElementById('m-btn-inicio');
-  const mBtnQuienes = document.getElementById('m-btn-quienes');
-  const mBtnServicios = document.getElementById('m-btn-servicios');
-
-  if (!viewInicio || !viewQuienes || !viewServicios) return;
-
-  // Ocultar todas las vistas
-  viewInicio.classList.add('hidden');
-  viewQuienes.classList.add('hidden');
-  viewServicios.classList.add('hidden');
-
-  // Resetear estados de escritorio
-  [btnInicio, btnQuienes, btnServicios].forEach(btn => {
-    if (btn) {
-      btn.classList.remove('bg-gray-100', 'text-gray-900', 'active');
-      btn.classList.add('text-gray-600');
-    }
-  });
-
-  // Resetear estados móviles
-  [mBtnInicio, mBtnQuienes, mBtnServicios].forEach(btn => {
-    if (btn) {
-      btn.classList.remove('active');
-    }
-  });
-
-  // Activar la vista correspondiente
-  if (sectionId === 'quienes-somos') {
-    viewQuienes.classList.remove('hidden');
-    if (btnQuienes) btnQuienes.classList.add('bg-gray-100', 'text-gray-900', 'active');
-    if (mBtnQuienes) mBtnQuienes.classList.add('active');
-  } else if (sectionId === 'servicios') {
-    viewServicios.classList.remove('hidden');
-    if (btnServicios) btnServicios.classList.add('bg-gray-100', 'text-gray-900', 'active');
-    if (mBtnServicios) mBtnServicios.classList.add('active');
-  } else {
-    viewInicio.classList.remove('hidden');
-    if (btnInicio) btnInicio.classList.add('bg-gray-100', 'text-gray-900', 'active');
-    if (mBtnInicio) mBtnInicio.classList.add('active');
-  }
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// Desplazamiento a canales de colaboración
+// Desplazamiento suave a canales de colaboración en Inicio
 function irAColaboracion() {
-  const viewInicio = document.getElementById('view-inicio');
-  if (viewInicio && viewInicio.classList.contains('hidden')) {
-    showSection('inicio');
+  const target = document.getElementById('colaboracion');
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.location.href = 'index.html#colaboracion';
   }
-  setTimeout(() => {
-    const target = document.getElementById('colaboracion');
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, 80);
 }
 
 // Control del menú lateral en móviles

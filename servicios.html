@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios | Ergos Project</title>
+  
+  <!-- Tipografía Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Hoja de Estilos Autónoma y Completa -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== ENCABEZADO / NAVBAR ==================== -->
+  <header class="site-header">
+    <div class="container-custom nav-wrapper">
+      
+      <!-- Identidad de Marca -->
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Ergos Project" class="brand-img" onerror="this.onerror=null; this.parentElement.querySelector('.brand-avatar').classList.remove('hidden'); this.classList.add('hidden');">
+        <div class="brand-avatar hidden">E</div>
+        <div>
+          <span class="brand-title block">ERGOS PROJECT</span>
+          <span class="brand-sub block">Por un legado digno para Industrial</span>
+        </div>
+      </a>
+
+      <!-- Menú Escritorio -->
+      <nav class="nav-desktop">
+        <a href="index.html" id="btn-nav-inicio" class="nav-btn">
+          <i class="fa-solid fa-house" style="margin-right: 0.35rem; font-size: 0.8rem;"></i>Inicio
+        </a>
+        <a href="quienes-somos.html" id="btn-nav-quienes" class="nav-btn">
+          <i class="fa-solid fa-users" style="margin-right: 0.35rem; font-size: 0.8rem;"></i>¿Quiénes somos?
+        </a>
+        <a href="servicios.html" id="btn-nav-servicios" class="nav-btn active">
+          <i class="fa-solid fa-screwdriver-wrench" style="margin-right: 0.35rem; font-size: 0.8rem;"></i>Servicios
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a href="https://instagram.com/ergosproject" target="_blank" rel="noopener noreferrer" class="nav-social-btn insta" title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://drive.google.com/drive/folders/1qtjzhoGnmFQQO8QR0kD1Fi9KtYOHl6Gs?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-social-btn drive" title="Google Drive">
+          <i class="fa-brands fa-google-drive"></i>
+        </a>
+        <a href="mailto:projectergos@gmail.com" class="nav-social-btn email" title="Correo">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+      </nav>
+
+      <!-- Botón Menú Móvil -->
+      <button onclick="toggleMobileMenu(true)" class="hamburger-btn" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Barra Lateral Móvil (Drawer) -->
+  <div id="drawer-container" class="drawer-container">
+    <div id="drawer-backdrop" onclick="toggleMobileMenu(false)" class="drawer-backdrop"></div>
+    
+    <aside id="mobile-drawer" class="mobile-drawer">
+      <div>
+        <div class="drawer-header">
+          <span class="drawer-header-title">MENÚ</span>
+          <button onclick="toggleMobileMenu(false)" class="drawer-close-btn" aria-label="Cerrar menú">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <nav class="drawer-nav">
+          <a href="index.html" onclick="toggleMobileMenu(false);" id="m-btn-inicio" class="drawer-nav-item">
+            <span class="flex-item"><i class="fa-solid fa-house"></i>Inicio</span>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </a>
+          <a href="quienes-somos.html" onclick="toggleMobileMenu(false);" id="m-btn-quienes" class="drawer-nav-item">
+            <span class="flex-item"><i class="fa-solid fa-users"></i>¿Quiénes somos?</span>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </a>
+          <a href="servicios.html" onclick="toggleMobileMenu(false);" id="m-btn-servicios" class="drawer-nav-item active">
+            <span class="flex-item"><i class="fa-solid fa-screwdriver-wrench"></i>Servicios</span>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </a>
+          <a href="index.html#colaboracion" onclick="toggleMobileMenu(false);" class="drawer-nav-item">
+            <span class="flex-item"><i class="fa-solid fa-hand-holding-dollar"></i>Canales de Colaboración</span>
+            <i class="fa-solid fa-arrow-down arrow-icon"></i>
+          </a>
+        </nav>
+      </div>
+
+      <div class="drawer-footer">
+        <a href="https://instagram.com/ergosproject" target="_blank" rel="noopener noreferrer" class="drawer-social-btn insta">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram @ergosproject</span>
+        </a>
+        <a href="https://drive.google.com/drive/folders/1qtjzhoGnmFQQO8QR0kD1Fi9KtYOHl6Gs?usp=sharing" target="_blank" rel="noopener noreferrer" class="drawer-social-btn drive">
+          <i class="fa-brands fa-google-drive"></i>
+          <span>Google Drive del Proyecto</span>
+        </a>
+        <a href="mailto:projectergos@gmail.com" class="drawer-social-btn email">
+          <i class="fa-regular fa-envelope"></i>
+          <span>projectergos@gmail.com</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== VISTA SERVICIOS ==================== -->
+  <main id="view-servicios" class="flex-grow">
+    <div class="container-narrow content-page">
+      
+      <div class="page-title-box">
+        <h1 class="hero-title">CATÁLOGO DE SERVICIOS</h1>
+      </div>
+
+      <!-- Catálogo de Servicios en Cards -->
+      <div class="section-block">
+        <div class="diag-grid">
+          <!-- Servicio 1: Microondas -->
+          <div class="card-diag">
+            <div>
+              <span class="badge-phase emerald">Servicio Inmediato</span>
+              <h3 class="diag-card-title">Servicio de Microondas</h3>
+              <p class="diag-text-actual">
+                Disponibilidad de equipos térmicos para acondicionar y disfrutar de la comida a temperatura aceptable dentro de las instalaciones. Servicio disponible de 11:30AM a 2:00PM.
+              </p>
+            </div>
+            <div class="diag-footer" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <span class="badge-deseado">Tarifa del Servicio</span>
+              <p class="diag-text-deseado">50 Bs.</p>
+            </div>
+          </div>
+
+          <!-- Servicio 2: Lockers -->
+          <div class="card-diag">
+            <div>
+              <span class="badge-phase bronze">Por Semestre</span>
+              <h3 class="diag-card-title">Servicio de Lockers</h3>
+              <p class="diag-text-actual">
+                Casilleros privados diseñados para el resguardo temporal de pertenencias personales en compartimentos individuales seguros.
+              </p>
+            </div>
+            <div class="diag-footer" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <span class="badge-deseado">Tarifa del Servicio</span>
+              <p class="diag-text-deseado">4€ por semestre</p>
+            </div>
+          </div>
+
+          <!-- Servicio 3: AMB -->
+          <div class="card-diag">
+            <div>
+              <span class="badge-phase gray">Aporte Voluntario</span>
+              <h3 class="diag-card-title">Aporte Mensual para el Bienestar (AMB)</h3>
+              <p class="diag-text-actual">
+                Iniciativa estrictamente voluntaria para contribuir económicamente de forma periódica, mejorar las condiciones generales de la escuela y agilizar las operaciones de recuperación de espacios mediante voceros por semestre.
+              </p>
+            </div>
+            <div class="diag-footer" style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <span class="badge-deseado">Inversión Necesaria</span>
+              <p class="diag-text-deseado">5€ mensuales</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aspectos a considerar sobre el servicio de lockers -->
+      <div class="content-box">
+        <h2 class="box-title">ASPECTOS A CONSIDERAR SOBRE EL SERVICIO DE LOCKERS</h2>
+        <ol class="styled-list">
+          <li>El aspirante debe ser estudiante activo de ingeniería industrial, con al menos dos (2) unidades curriculares adjuntas a alguno de los tres (3) departamentos que conforman la escuela.</li>
+          <li>La adjudicación del locker se realizará dentro de las primeras tres (3) semanas de cada semestre, de ser usuario regular se consultará por su continuidad, si es aspirante deberá esperar por la disponibilidad.</li>
+          <li>Los usuarios regulares poseen prioridad sobre los aspirantes, como estrategia de premiación a la fidelidad brindada por el usuario ante el servicio prestado.</li>
+          <li>El proceso de adjudicación del locker consta de la cancelación de la tarifa, el registro de los datos personales y su posterior asignación.</li>
+          <li>El usuario es libre de elegir la herramienta de seguridad de su preferencia, siempre que no intervenga sobre los demás usuarios.</li>
+          <li>El pago debe hacerse a la tasa oficial del día hábil más reciente hasta la fecha.</li>
+          <li>Para el registro de datos personales, el aspirante debe tener a la mano: cédula de identidad laminada y solicitud de inscripción del semestre en curso.</li>
+          <li>En caso de ser usuarios regulares, disponen de las primeras dos (2) semanas del semestre para cancelar la tarifa y de esa forma, mantener el servicio. En caso contrario, se dispondrá de la semana restante para adjudicar el mismo a la población de aspirantes, según corresponda.</li>
+          <li>El acceso al espacio de los lockers está limitado, y se hará obligatoriamente con algún integrante de Ergos Project y/o delegado de la dirección de la escuela, de lunes a viernes entre las 8:00AM y las 3:00PM sin excepción, para así contribuir al orden y la seguridad de las pertenencias.</li>
+          <li>Cuando resten 2 semanas de semestre (sin contar semana de recuperativos y transcripción de notas), se contactará a todos los usuarios para que, de manera oportuna, retiren sus pertenencias de los espacios, ya que en el periodo vacacional es imposible garantizar la integridad de las mismas.</li>
+          <li>En caso de incumplir con el tiempo de retiro de pertenencias, el usuario se somete a medidas disciplinarias.</li>
+          <li>Queda terminantemente prohibido el acceso de terceros a los lockers asignados, salvo excepción escrita y firmada por el usuario titular (solo en casos de urgencia).</li>
+          <li>Queda terminantemente prohibido utilizar el espacio asignado para resguardar armas blancas y/o de fuego, bebidas alcohólicas, sustancias ilícitas, entre otros.</li>
+          <li>Ergos Project no se hace responsable por la pérdida, robo o hurto de pertenencias.</li>
+        </ol>
+      </div>
+
+      <!-- Aspectos a considerar para realizar el AMB -->
+      <div class="content-box">
+        <h2 class="box-title">ASPECTOS A CONSIDERAR PARA REALIZAR EL AMB</h2>
+        <ol class="styled-list">
+          <li>Ser estudiante activo de ingeniería industrial, con al menos dos (2) unidades curriculares adjuntas a alguno de los tres (3) departamentos que conforman la escuela.</li>
+          <li>Preferiblemente, contactar al vocero correspondiente por semestre, para no saturar a los demás voceros.</li>
+          <li>El pago debe hacerse a la tasa oficial del día hábil más reciente disponible hasta la fecha.</li>
+          <li>El pago debe adjuntarse con comprobante, nombre, apellido y semestre al vocero para conciliarse.</li>
+          <li>A menos que se indique lo contrario, la única cuenta bancaria designada para recepción del mismo es la del proyecto, es decir, los miembros del equipo y los voceros no serán intermediarios de los fondos mediante sus cuentas personales. Por lo tanto, Ergos Project no se hace responsable por pagos realizados a cuentas bancarias equivocadas.</li>
+        </ol>
+      </div>
+
+      <!-- Beneficios del AMB -->
+      <div class="content-box">
+        <h2 class="box-title">BENEFICIOS DEL AMB</h2>
+        <ol class="styled-list">
+          <li>Adquisición de productos de limpieza y demás implementos relacionados al mantenimiento de las áreas comunes.</li>
+          <li>Dotación periódica de insumos de higiene en los sanitarios de la dirección de la escuela.</li>
+          <li>Contribución minoritaria con operaciones a realizar en el futuro, para la recuperación y acondicionamiento de los espacios maltratados.</li>
+        </ol>
+        <div style="margin-top: 1.5rem; padding: 1rem 1.25rem; background-color: #fffbeb; border: 1px solid #fef3c7; border-radius: 12px;">
+          <p style="font-size: 0.85rem; color: #92400e; line-height: 1.5;">
+            <strong>IMPORTANTE:</strong> La iniciativa anteriormente descrita es planteada, ofrecida y ejecutada únicamente por el equipo de Ergos Project; la Dirección de la Escuela de Ingeniería Industrial no está involucrada en la recepción ni administración de fondos.
+          </p>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 3rem;">
+        <a href="index.html" class="btn-primary">
+          ← Volver a la página principal
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <p>Ergos Project © 2026 • Escuela de Ingeniería Industrial</p>
+  </footer>
+
+  <!-- Script JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>

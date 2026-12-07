@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Quiénes somos? | Ergos Project</title>
+  
+  <!-- Tipografía Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Hoja de Estilos Autónoma y Completa -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== ENCABEZADO / NAVBAR ==================== -->
+  <header class="site-header">
+    <div class="container-custom nav-wrapper">
+      
+      <!-- Identidad de Marca -->
+      <a href="index.html" class="brand-link">
+        <img src="logo.png" alt="Ergos Project" class="brand-img" onerror="this.onerror=null; this.parentElement.querySelector('.brand-avatar').classList.remove('hidden'); this.classList.add('hidden');">
+        <div class="brand-avatar hidden">E</div>
+        <div>
+          <span class="brand-title block">ERGOS PROJECT</span>
+          <span class="brand-sub block">Por un legado digno para Industrial</span>
+        </div>
+      </a>
+
+      <!-- Menú Escritorio -->
+      <nav class="nav-desktop">
+        <a href="index.html" id="btn-nav-inicio" class="nav-btn">
+          <i class="fa-solid fa-house" style="margin-right: 0.35rem; font-size: 0.8rem;"></i>Inicio
+        </a>
+        <a href="quienes-somos.html" id="btn-nav-quienes" class="nav-btn active">
+          <i class="fa-solid fa-users" style="margin-right: 0.35rem; font-size: 0.8rem;"></i>¿Quiénes somos?
+        </a>
+        <a href="servicios.html" id="btn-nav-servicios" class="nav-btn">
+          <i class="fa-solid fa-screwdriver-wrench" style="margin-right: 0.35rem; font-size: 0.8rem;"></i>Servicios
+        </a>
+
+        <div class="nav-divider"></div>
+
+        <a href="https://instagram.com/ergosproject" target="_blank" rel="noopener noreferrer" class="nav-social-btn insta" title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://drive.google.com/drive/folders/1qtjzhoGnmFQQO8QR0kD1Fi9KtYOHl6Gs?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-social-btn drive" title="Google Drive">
+          <i class="fa-brands fa-google-drive"></i>
+        </a>
+        <a href="mailto:projectergos@gmail.com" class="nav-social-btn email" title="Correo">
+          <i class="fa-regular fa-envelope"></i>
+        </a>
+      </nav>
+
+      <!-- Botón Menú Móvil -->
+      <button onclick="toggleMobileMenu(true)" class="hamburger-btn" aria-label="Abrir menú">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Barra Lateral Móvil (Drawer) -->
+  <div id="drawer-container" class="drawer-container">
+    <div id="drawer-backdrop" onclick="toggleMobileMenu(false)" class="drawer-backdrop"></div>
+    
+    <aside id="mobile-drawer" class="mobile-drawer">
+      <div>
+        <div class="drawer-header">
+          <span class="drawer-header-title">MENÚ</span>
+          <button onclick="toggleMobileMenu(false)" class="drawer-close-btn" aria-label="Cerrar menú">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <nav class="drawer-nav">
+          <a href="index.html" onclick="toggleMobileMenu(false);" id="m-btn-inicio" class="drawer-nav-item">
+            <span class="flex-item"><i class="fa-solid fa-house"></i>Inicio</span>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </a>
+          <a href="quienes-somos.html" onclick="toggleMobileMenu(false);" id="m-btn-quienes" class="drawer-nav-item active">
+            <span class="flex-item"><i class="fa-solid fa-users"></i>¿Quiénes somos?</span>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </a>
+          <a href="servicios.html" onclick="toggleMobileMenu(false);" id="m-btn-servicios" class="drawer-nav-item">
+            <span class="flex-item"><i class="fa-solid fa-screwdriver-wrench"></i>Servicios</span>
+            <i class="fa-solid fa-chevron-right arrow-icon"></i>
+          </a>
+          <a href="index.html#colaboracion" onclick="toggleMobileMenu(false);" class="drawer-nav-item">
+            <span class="flex-item"><i class="fa-solid fa-hand-holding-dollar"></i>Canales de Colaboración</span>
+            <i class="fa-solid fa-arrow-down arrow-icon"></i>
+          </a>
+        </nav>
+      </div>
+
+      <div class="drawer-footer">
+        <a href="https://instagram.com/ergosproject" target="_blank" rel="noopener noreferrer" class="drawer-social-btn insta">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram @ergosproject</span>
+        </a>
+        <a href="https://drive.google.com/drive/folders/1qtjzhoGnmFQQO8QR0kD1Fi9KtYOHl6Gs?usp=sharing" target="_blank" rel="noopener noreferrer" class="drawer-social-btn drive">
+          <i class="fa-brands fa-google-drive"></i>
+          <span>Google Drive del Proyecto</span>
+        </a>
+        <a href="mailto:projectergos@gmail.com" class="drawer-social-btn email">
+          <i class="fa-regular fa-envelope"></i>
+          <span>projectergos@gmail.com</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== VISTA ¿QUIÉNES SOMOS? ==================== -->
+  <main id="view-quienes-somos" class="flex-grow">
+    <div class="container-narrow content-page">
+      
+      <div class="page-title-box">
+        <h1 class="hero-title">¿Quiénes somos?</h1>
+      </div>
+
+      <div class="content-box">
+        <p class="text-body-lead">
+          <strong style="color: #0f172a;">ERGOS PROJECT</strong> es una asociación de estudiantes sin fines de lucro ni fines políticos, que hacen vida dentro de la Escuela de Ingeniería Industrial, perteneciente a la Facultad de Ingeniería de la Universidad de Carabobo.
+        </p>
+        <p class="text-body">
+          Dicha iniciativa se considera importante debido a su compromiso de renovar y recuperar las áreas afectadas tras el terremoto del pasado 24 de junio. Como futuros ingenieros, buscamos aplicar nuestros conocimientos, gestión y trabajo en equipo para mejorar la infraestructura y devolver la funcionalidad y bienestar a nuestra cotidianidad. Estamos convencidos de que, con la solidaridad y el esfuerzo colectivo que se logre reunir, transformaremos esta adversidad en un impacto positivo y duradero.
+        </p>
+      </div>
+
+      <div class="section-block">
+        <h2 class="box-title">ORDEN DE PRIORIDADES</h2>
+        <p class="text-body" style="margin-bottom: 2rem;">
+          Con base en nuestro alcance actual, se hace imposible abarcar todas las operaciones al mismo tiempo, en especial las más complejas (que requieren mayor inversión), por lo cual, se decidió priorizar y cumplir primero aquellas más “alcanzables” y de esa forma se espera obtener progresivamente la confianza del colectivo estudiantil de la escuela, para así poder planificar operaciones de mayor relevancia. El mencionado orden consta de tres (3) fases, con las operaciones planteadas hasta el momento:
+        </p>
+
+        <div class="diag-grid">
+          <!-- Fase I -->
+          <div class="card-diag">
+            <div>
+              <span class="badge-phase emerald">Fase I</span>
+              <h3 class="diag-card-title">Higiene y Mantenimiento</h3>
+              <ol class="styled-list">
+                <li><strong>Operación Apertura:</strong> adecuación de superficies en sanitarios de la dirección de gerencia, y en los salones SUM y LIO. También, limpieza de áreas verdes de la EII.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Fase II -->
+          <div class="card-diag">
+            <div>
+              <span class="badge-phase bronze">Fase II</span>
+              <h3 class="diag-card-title">Impermeabilización y Remodelación</h3>
+              <ol class="styled-list">
+                <li><strong>Operación Humedad:</strong> corrección de filtraciones en losa superior y saneamiento de humedad en paredes de aulas de clase.</li>
+                <li><strong>Operación Wireless:</strong> instalación de red WiFi en el pasillo principal de la EII.</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Fase III -->
+          <div class="card-diag">
+            <div>
+              <span class="badge-phase gray">Fase III</span>
+              <h3 class="diag-card-title">Recuperación y Transformación</h3>
+              <ol class="styled-list">
+                <li><strong>Operación Lápiz y Papel:</strong> restauración de pupitres y/o mobiliario dentro de las aulas de clase de la EII.</li>
+                <li><strong>Operación Clima:</strong> climatización de los salones de clase con sistemas de aire acondicionado.</li>
+                <li><strong>Operación SIO:</strong> intervención profunda como mecanismo para contribuir a la reactivación de sus funciones de forma regular.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lineamientos -->
+      <div class="content-box">
+        <h2 class="box-title">LINEAMIENTOS</h2>
+        <ol class="styled-list">
+          <li>Ningún proyecto debe involucrar los servicios públicos tales como electricidad o agua. Por tanto, proyectos como la restauración de los baños ubicados al final del pasillo principal, quedan descartados.</li>
+          <li>Para la gestión de los proyectos, lo inicial es realizar un diagnóstico en el área de estudio, luego solicitar (o realizar) una lista de materiales y por último empezar en la recaudación colectiva de fondos.</li>
+          <li>Para la recaudación de los fondos, tener una cuenta bancaria cuyos únicos movimientos sean para los proyectos.</li>
+          <li>Se deben respaldar todos los egresos con su respectiva factura e idealmente en un portal Web y una relación en Microsoft Excel.</li>
+          <li>Para evitar conflictos legales, luego de recaudar los fondos, se deben comprar los insumos, la escuela no va a recibir dinero directamente.</li>
+          <li>Para la entrega de insumos, se debe enviar una carta a la Dirección bajo el concepto de “Donación Estudiantil” (idealmente con nombre y apellido de cada uno de los colaboradores).</li>
+          <li>Inicialmente, están prohibidos los proyectos que planteen un cobro obligatorio a los estudiantes, debe ser netamente voluntario.</li>
+          <li>Se debe contemplar la existencia de 2 tipos de colaboradores: primarios (núcleo de trabajo esencial) y secundarios (aporte únicamente económico). Cabe destacar que, de los colaboradores secundarios se aceptan sugerencias más no imposiciones.</li>
+          <li>Para la entrega de proyectos terminados, se prevé una convocatoria pública con autoridades de la escuela, que transmita confianza a los colaboradores.</li>
+          <li>Garantizar transparencia en todo momento, tanto en el manejo de recursos como en la aplicación efectiva de los proyectos.</li>
+        </ol>
+      </div>
+
+      <!-- Aspectos a Considerar -->
+      <div class="content-box">
+        <h2 class="box-title">ASPECTOS A CONSIDERAR</h2>
+        <ol class="styled-list">
+          <li><strong>ERGOS PROJECT</strong> es estrictamente una organización de estudiantes sin fines de lucro y sin fines políticos, que no tiene por objetivo ni formar, ni sustituir el centro de estudiantes dentro de la Escuela de Ingeniería Industrial.</li>
+          <li>Para evitar conflictos legales, aclarar desde un primer momento que es una iniciativa de estudiantes, que cuenta con apoyo docente pero, no hace mención al colectivo docente en lo que se refiere a recaudaciones.</li>
+          <li>Para realizar el enlace de los colaboradores primarios con los secundarios, idealmente se buscarán estudiantes que en representación de los semestres pertenecientes a la escuela, se encarguen de transmitir la idea y la confianza a los demás colaboradores, como estrategia para maximizar las donaciones.</li>
+          <li>Dentro de la organización de los equipos de trabajo, se debe contemplar la división de los integrantes en subgrupos para determinadas funciones, que permita al subgrupo desarrollar sus tareas de forma independiente pero de forma articulada respecto al resto del equipo.</li>
+          <li>Para la formación de los subgrupos (o departamentos), se prevé dividir las obligaciones en: Logística, Finanzas y Relaciones Públicas, entre otros.</li>
+          <li>A pesar de que las tareas sean por grupos, no implica que no pueda existir la colaboración de una persona en más de un grupo, siempre que eso no impida el desarrollo de las ocupaciones.</li>
+          <li>No existe un límite de necesidades que se deba cubrir, eso lo marca la cantidad de apoyo que tenga la iniciativa.</li>
+          <li>El equipo de trabajo requiere de coordinación con un docente guía, designado por la escuela de ingeniería industrial y adjunto a la misma, cuya función es orientar y aprobar las actividades a realizar de acuerdo con los lineamientos anteriormente establecidos.</li>
+          <li>Aparte de la restauración de los espacios maltratados como mantenimiento correctivo, también sería productivo realizar ponencias dentro de la escuela que sirvan de mantenimiento preventivo, y de esa forma llamar a la conciencia colectiva respecto de los espacios restaurados.</li>
+          <li>Para las operaciones de climatización, se deben tomar en cuenta también los gastos inherentes al artefacto que se requiera instalar (uno de ellos es, por ejemplo: la mano de obra).</li>
+          <li>En caso de requerir jornadas o tareas extra de operadores públicos y se deba cancelar una tarifa por día, será financiada con los fondos recaudados.</li>
+          <li>Dentro de las recaudaciones pertinentes, no se prevé involucrar la compra de insumos de limpieza.</li>
+          <li>Documentar cada uno de los proyectos de la campaña, para dejar constancia de la hoja de ruta que se viene siguiendo.</li>
+          <li>Contemplar la dinámica con egresados como método paralelo de recaudación de fondos.</li>
+          <li>A pesar de que también hay salones pertenecientes a la escuela fuera del núcleo principal de la misma, al no poder asegurar la integridad de los proyectos a largo plazo, no se contempla la intervención en esos espacios (ejemplo: salón A8I, Salón SEIN).</li>
+          <li>Idealmente no se debería trabajar en varios proyectos a la vez, la idea es enfocar los esfuerzos en un único proyecto para poder entregar lo más rápido posible.</li>
+          <li>Considerar la dinámica con empresas como mecanismo de apoyo en el desarrollo de los proyectos.</li>
+          <li>El número de operaciones por fase podría variar según la planificación.</li>
+          <li>El avance de fase es simplemente un cambio de enfoque dentro de las operaciones pero, no implica la exclusión de actividades referidas a etapas anteriores. En otras palabras, es ampliar la cantidad de actividades a realizar en los espacios.</li>
+        </ol>
+      </div>
+
+      <div style="text-align: center; margin-top: 3rem;">
+        <a href="index.html" class="btn-primary">
+          ← Volver a la página principal
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <p>Ergos Project © 2026 • Escuela de Ingeniería Industrial</p>
+  </footer>
+
+  <!-- Script JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
